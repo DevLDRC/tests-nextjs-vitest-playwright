@@ -3,12 +3,12 @@ import type { Todo } from "../schemas/todo.contract";
 import { makeNewTodo } from "./make-new-todo";
 import { validateTodoDescription } from "./validate-todo-description";
 
-type ValidTodo = {
+export type ValidTodo = {
    success: true;
    data: Todo;
 };
 
-type InvalidTodo = {
+export type InvalidTodo = {
    success: false;
    errors: string[];
 };
