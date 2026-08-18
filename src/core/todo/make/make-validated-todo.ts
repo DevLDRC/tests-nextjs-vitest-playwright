@@ -1,7 +1,7 @@
 import { sanitizeStr } from "@/utils/sanitize-str";
 import type { Todo } from "../schemas/todo.contract";
+import { validateTodoDescription } from "../schemas/validate-todo-description";
 import { makeNewTodo } from "./make-new-todo";
-import { validateTodoDescription } from "./validate-todo-description";
 
 export type ValidTodo = {
    success: true;

@@ -1,0 +1,11 @@
+import { sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const todoTable = sqliteTable("todo", {
+   id: text("id").primaryKey(),
+   description: text("description").notNull().unique(),
+   createdAt: text("created_at").notNull(),
+});
+
+// import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
+// export type TodoTableInsertModel = InferInsertModel<typeof todoTable>;
+// export type TodoTableSelectModel = InferSelectModel<typeof todoTable>;

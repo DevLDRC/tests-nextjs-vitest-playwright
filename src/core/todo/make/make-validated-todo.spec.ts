@@ -1,10 +1,10 @@
 import * as sanitizeStrModule from "@/utils/sanitize-str";
+import * as validateTodoDescriptionModule from "../schemas/validate-todo-description";
 import {
    type InvalidTodo,
    makeValidatedTodo,
    type ValidTodo,
 } from "./make-validated-todo";
-import * as validateTodoDescriptionModule from "./validate-todo-description";
 
 describe("makeValidatedTodo (unit)", () => {
    test("Should call the sanitizeStr function with the correct value", () => {
