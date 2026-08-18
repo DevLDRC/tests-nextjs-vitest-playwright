@@ -1,4 +1,7 @@
 {
+  "code-runner.executorMap": {
+    "typescript": "npx dotenv -e .env.development -- tsx"
+  },
   "editor.codeActionsOnSave": {
     "source.fixAll.biome": "explicit",
     "source.organizeImports.biome": "explicit"
