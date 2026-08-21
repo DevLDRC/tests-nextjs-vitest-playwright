@@ -1,28 +1,16 @@
 import { sanitizeStr } from "@/utils/sanitize-str";
-import type { Todo } from "../schemas/todo.contract";
+import type { ValidatedTodoDto } from "../schemas/todo.contract";
 import { validateTodoDescription } from "../schemas/validate-todo-description";
 import { makeNewTodo } from "./make-new-todo";
 
-export type ValidTodo = {
-   success: true;
-   data: Todo;
-};
-
-export type InvalidTodo = {
-   success: false;
-   errors: string[];
-};
-
-type makeValidatedTodoRes = ValidTodo | InvalidTodo;
-
-export function makeValidatedTodo(description: string): makeValidatedTodoRes {
+export function makeValidatedTodo(description: string): ValidatedTodoDto {
    const cleanDescription = sanitizeStr(description);
    const validatedDescription = validateTodoDescription(cleanDescription);
 
    if (validatedDescription.success) {
       return {
          success: true,
-         data: makeNewTodo(cleanDescription),
+         todo: makeNewTodo(cleanDescription),
       };
    }
 

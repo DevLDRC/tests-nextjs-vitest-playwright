@@ -47,7 +47,7 @@ describe("makeValidatedTodo (unit)", () => {
 
       expect(result.success).toBe(true);
 
-      expect(result.data).toStrictEqual(
+      expect(result.todo).toStrictEqual(
          expect.objectContaining({
             id: expect.any(String),
             description,
