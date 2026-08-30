@@ -5,11 +5,11 @@ export interface FindAllTodoRepository {
 }
 
 export interface CreateTodoRepository {
-   create(todo: Todo): Promise<ValidatedTodoDto>;
+   create(newTodoDatas: Todo): Promise<ValidatedTodoDto>;
 }
 
 export interface RemoveTodoRepository {
-   remove(id: string): Promise<ValidatedTodoDto>;
+   remove(todoId: string): Promise<ValidatedTodoDto>;
 }
 
 export interface TodoRepository
