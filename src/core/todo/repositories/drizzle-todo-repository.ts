@@ -4,7 +4,7 @@ import { todoTable } from "../schemas/drizzle.todo-table.schema";
 import type { Todo, ValidatedTodoDto } from "../schemas/todo.contract";
 import type { TodoRepository } from "./todo.contract.repository";
 
-export class drizzleTodoRepository implements TodoRepository {
+export class DrizzleTodoRepository implements TodoRepository {
    private readonly db: DrizzleDatabase;
 
    constructor(db: DrizzleDatabase) {
