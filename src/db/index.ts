@@ -21,7 +21,7 @@ function makeDrizzle() {
 }
 
 declare global {
-   var __DB__: DrizzleDatabase;
+   var __DB__: drizzleDatabase;
 }
 
 if (!globalThis.__DB__) {
@@ -33,7 +33,7 @@ export const drizzleDatabase = {
    todoTable,
 };
 
-export type DrizzleDatabase = ReturnType<typeof makeDrizzle>;
+export type drizzleDatabase = ReturnType<typeof makeDrizzle>;
 
 // (async () => {
 //    const db = globalThis.__DB__;

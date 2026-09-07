@@ -1,13 +1,13 @@
 import { eq } from "drizzle-orm";
-import type { DrizzleDatabase } from "@/db";
+import type { drizzleDatabase } from "@/db";
 import { todoTable } from "../schemas/drizzle.todo-table.schema";
 import type { Todo, ValidatedTodoDto } from "../schemas/todo.contract";
 import type { TodoRepository } from "./todo.contract.repository";
 
 export class DrizzleTodoRepository implements TodoRepository {
-   private readonly db: DrizzleDatabase;
+   private readonly db: drizzleDatabase;
 
-   constructor(db: DrizzleDatabase) {
+   constructor(db: drizzleDatabase) {
       this.db = db;
    }
 
