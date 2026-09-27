@@ -25,7 +25,9 @@
     "test:e2e:headed": "dotenv -e .env.e2e -- playwright test --headed",
     "test:e2e:debug": "dotenv -e .env.e2e -- playwright test --debug",
     "test:e2e:ui": "dotenv -e .env.e2e -- playwright test --ui",
-    "test:e2e:report": "dotenv -e .env.e2e -- playwright show-report"
+    "test:e2e:report": "dotenv -e .env.e2e -- playwright show-report",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
@@ -56,7 +58,17 @@
     "jsdom": "^29.1.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "storybook": "^10.6.0",
+    "@storybook/nextjs-vite": "^10.6.0",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^10.6.0",
+    "@storybook/addon-a11y": "^10.6.0",
+    "@storybook/addon-docs": "^10.6.0",
+    "@storybook/addon-onboarding": "^10.6.0",
+    "vite": "latest",
+    "@vitest/browser-playwright": "4.1.11",
+    "playwright": "latest"
   },
   "allowScripts": {
     "better-sqlite3@12.11.1": true

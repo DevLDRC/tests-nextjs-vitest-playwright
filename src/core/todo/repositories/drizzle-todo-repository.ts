@@ -24,12 +24,11 @@ export class DrizzleTodoRepository implements TodoRepository {
 
    async create(newTodoDatas: Todo): Promise<ValidatedTodoDto> {
       const existingTodo = await this.db.query.todo.findFirst({
-         where: (tableTodos, { or, eq }) => {
+         where: (tableTodos, { or, eq }) =>
             or(
                eq(tableTodos.id, newTodoDatas.id),
                eq(tableTodos.description, newTodoDatas.description),
-            );
-         },
+            ),
       });
 
       if (existingTodo) {
