@@ -1,6 +1,4 @@
-import { revalidatePath } from "next/cache";
-import type { InvalidTodo, ValidTodo } from "../schemas/todo.contract";
-import * as createTodoUsecaseMod from "../usecases/create-todo-usecase";
+import { makeTestTodoMocks } from "@/core/__tests__/utils/make-test-todo-mocks";
 import { createTodoAction } from "./create-todo.action";
 
 vi.mock("next/cache", () => {
@@ -11,7 +9,7 @@ vi.mock("next/cache", () => {
 
 describe("createTodoAction (unit)", () => {
    test("should call createTodoUsecase with correct values", async () => {
-      const { createTodoUsecaseSpy } = makeMocks();
+      const { createTodoUsecaseSpy } = makeTestTodoMocks();
 
       const description = "Usecase should be called with this";
 
@@ -20,7 +18,7 @@ describe("createTodoAction (unit)", () => {
       expect(createTodoUsecaseSpy).toHaveBeenCalledExactlyOnceWith(description);
    });
    test("should call revalidatePath if usecase return success", async () => {
-      const { revalidatePathMocked } = makeMocks();
+      const { revalidatePathMocked } = makeTestTodoMocks();
 
       const description = "Usecase should be called with this";
 
@@ -29,7 +27,7 @@ describe("createTodoAction (unit)", () => {
       expect(revalidatePathMocked).toHaveBeenCalledExactlyOnceWith("/");
    });
    test("should return same value of usecase in success response", async () => {
-      const { successResult } = makeMocks();
+      const { successResult } = makeTestTodoMocks();
 
       const description = "Usecase should be called with this";
 
@@ -38,43 +36,14 @@ describe("createTodoAction (unit)", () => {
       expect(createTodoActionResponse).toStrictEqual(successResult);
    });
    test("should return same value of usecase in error response", async () => {
-      const { createTodoUsecaseSpy, errorResult } = makeMocks();
+      const { createTodoUsecaseSpy, errorResult } = makeTestTodoMocks();
 
       const description = "Usecase should be called with this";
 
-      createTodoUsecaseSpy.mockResolvedValue(errorResult)
+      createTodoUsecaseSpy.mockResolvedValue(errorResult);
 
       const createTodoActionResponse = await createTodoAction(description);
 
       expect(createTodoActionResponse).toStrictEqual(errorResult);
    });
 });
-
-function makeMocks() {
-   const successResult = {
-      success: true,
-      todo: {
-         id: "awdadadwwdaasdwwd",
-         description: "description",
-         createdAt: "createdAt",
-      },
-   } as ValidTodo;
-
-   const errorResult = {
-      success: false,
-      errors: ["any", "error"],
-   } as InvalidTodo;
-
-   const createTodoUsecaseSpy = vi
-      .spyOn(createTodoUsecaseMod, "createTodoUsecase")
-      .mockResolvedValue(successResult);
-
-   const revalidatePathMocked = vi.mocked(revalidatePath);
-
-   return {
-      successResult,
-      errorResult,
-      createTodoUsecaseSpy,
-      revalidatePathMocked,
-   };
-}
