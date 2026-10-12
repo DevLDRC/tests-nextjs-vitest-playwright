@@ -29,7 +29,9 @@
         "noUnknownAtRules": "off"
       },
       "complexity": {
-        "noImportantStyles": "off"
+        "noImportantStyles": "off",
+        "noUselessFragments": "off",
+        "useLiteralKeys": "off"
       }
     },
     "domains": {
