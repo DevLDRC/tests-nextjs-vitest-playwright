@@ -1,3 +1,5 @@
+"use client";
+
 import clsx from "clsx";
 import { CircleXIcon } from "lucide-react";
 import { useId, useTransition } from "react";
